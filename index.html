@@ -247,12 +247,6 @@
       max-width: 640px;
     }
 
-    .hero-buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -578,7 +572,7 @@
       padding: 24px;
     }
 
-    /* ================= 3. CONTÁCTANOS Y REDES AL FINAL ================= */
+    /* ================= 3. CONTÁCTANOS Y WHATSAPP AL FINAL ================= */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -664,8 +658,8 @@
       border-color: var(--brand-green);
     }
 
-    /* Bloque final de WhatsApp y Facebook hasta abajo */
-    .social-bottom-bar {
+    /* Bloque final de WhatsApp hasta abajo */
+    .whatsapp-bottom-bar {
       margin-top: 32px;
       background: var(--bg-surface);
       border: 1px solid rgba(34, 197, 94, 0.35);
@@ -680,18 +674,11 @@
       box-shadow: var(--card-shadow);
     }
 
-    .social-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
     .btn-whatsapp {
       background: #16a34a;
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.88rem;
-      padding: 14px 24px;
+      padding: 14px 26px;
       border-radius: 10px;
       text-decoration: none;
       display: inline-flex;
@@ -706,32 +693,88 @@
       transform: translateY(-2px);
     }
 
-    .btn-facebook {
-      background: #1877f2;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding: 14px 24px;
-      border-radius: 10px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 6px 22px rgba(24, 119, 242, 0.32);
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .btn-facebook:hover {
-      background: #3b82f6;
-      transform: translateY(-2px);
-    }
-
     footer {
       border-top: 1px solid var(--border-subtle);
       padding: 26px 0;
       text-align: center;
       font-size: 0.82rem;
       color: var(--text-muted);
+    }
+
+    footer p {
+      text-align: center;
+    }
+
+    .social-area {
+      margin-top: 18px;
+    }
+
+    .social-area h2 {
+      margin-bottom: 12px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      letter-spacing: 0.4px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      border-radius: 50%;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-link:hover,
+    .social-link:focus-visible {
+      color: var(--brand-green);
+      border-color: var(--brand-green);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 21px;
+      height: 21px;
+      fill: currentColor;
+    }
+
+    .social-link .instagram-icon {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+    }
+
+    /* ================= JUSTIFICACIÓN GLOBAL ================= */
+    p,
+    .about-intro p,
+    .pillar-card p,
+    .project-body p,
+    .section-header p,
+    .contact-details p,
+    .lightbox-info p,
+    .info-item span,
+    .whatsapp-bottom-bar span,
+    .project-meta,
+    .mini-stat span {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      height: auto;
     }
 
     @media (max-width: 860px) {
@@ -745,6 +788,145 @@
       nav a {
         font-size: 0.84rem;
       }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: min(100% - 32px, 1140px);
+      }
+
+      section,
+      .hero {
+        padding: 56px 0;
+      }
+
+      .nav-bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        padding: 8px 0;
+        gap: 6px 12px;
+      }
+
+      .brand {
+        min-width: 0;
+        gap: 8px;
+      }
+
+      .logo-slot {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+      }
+
+      .brand-name strong {
+        font-size: 1rem;
+        line-height: 1.2;
+      }
+
+      .brand-name span {
+        font-size: 0.58rem;
+        letter-spacing: 0.8px;
+        white-space: nowrap;
+      }
+
+      .nav-right {
+        display: contents;
+      }
+
+      nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        min-width: 0;
+      }
+
+      nav ul {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      nav a {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: clamp(0.68rem, 2.3vw, 0.78rem);
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+
+      .theme-switcher {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        margin-left: 0;
+      }
+
+      .theme-btn {
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 0.7rem;
+      }
+
+      .theme-btn,
+      .filter-btn,
+      .btn,
+      .btn-whatsapp {
+        min-height: 44px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 10vw, 2.75rem);
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .pillars-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-intro,
+      .pillar-card,
+      .project-card,
+      .contact-grid,
+      .whatsapp-bottom-bar,
+      .lightbox-card {
+        width: 100%;
+      }
+
+      .about-intro,
+      .contact-grid {
+        padding: 22px;
+      }
+
+      .pillar-card,
+      .project-body {
+        padding: 20px;
+      }
+
+      .project-meta {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .whatsapp-bottom-bar {
+        align-items: stretch;
+      }
+
+      .whatsapp-bottom-bar .btn-whatsapp {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .lightbox-media {
+        height: 220px;
+      }
+
     }
   </style>
 </head>
@@ -790,10 +972,6 @@
         <p>
           En <strong>TW Solar</strong> desarrollamos soluciones fotovoltaicas de alto rendimiento para hogares, comercios e industria, combinando ingeniería certificada, equipamiento de primera generación y acompañamiento integral en cada etapa del proyecto.
         </p>
-        <div class="hero-buttons">
-          <a href="#quienes-somos" class="btn btn-primary">CONOCER TW SOLAR</a>
-          <a href="#nuestros-proyectos" class="btn btn-outline">EXPLORAR PROYECTOS</a>
-        </div>
       </div>
     </div>
   </section>
@@ -942,38 +1120,21 @@
         </form>
       </div>
 
-      <!-- ZONA DE WHATSAPP Y FACEBOOK HASTA LO MÁS ABAJO -->
-      <div class="social-bottom-bar">
+      <!-- ZONA DE WHATSAPP HASTA LO MÁS ABAJO -->
+      <div class="whatsapp-bottom-bar">
         <div>
-          <strong style="font-size:1.15rem; display:block; margin-bottom:4px;">Conecta directamente con TW Solar</strong>
-          <span style="color:var(--text-muted); font-size:0.9rem;">Escríbenos por WhatsApp o visita nuestra página oficial en Facebook.</span>
+          <strong style="font-size:1.15rem; display:block; margin-bottom:4px;">¿Prefieres atención inmediata por WhatsApp?</strong>
+          <span style="color:var(--text-muted); font-size:0.9rem;">Comunícate directamente con el equipo de TW Solar con un solo clic.</span>
         </div>
-        <div class="social-actions">
-          <a
-            id="whatsapp-direct-btn"
-            href="https://wa.me/529994993356?text=Hola%20TW%20Solar,%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20energ%C3%ADa%20solar."
-            target="_blank"
-            rel="noopener"
-            class="btn-whatsapp"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.69-.16 1.37Z"/>
-            </svg>
-            WHATSAPP
-          </a>
-          <a
-            id="facebook-direct-btn"
-            href="https://www.facebook.com/profile.php?id=61596787481416"
-            target="_blank"
-            rel="noopener"
-            class="btn-facebook"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95Z"/>
-            </svg>
-            FACEBOOK
-          </a>
-        </div>
+        <a
+          id="whatsapp-direct-btn"
+          href="https://wa.me/529994993356?text=Hola%20TW%20Solar,%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20energ%C3%ADa%20solar."
+          target="_blank"
+          rel="noopener"
+          class="btn-whatsapp"
+        >
+          CONTACTAR POR WHATSAPP
+        </a>
       </div>
     </div>
   </section>
@@ -981,6 +1142,35 @@
   <footer>
     <div class="container">
       <p><strong>TW SOLAR</strong> · Energía Limpia e Ingeniería Fotovoltaica · Todos los derechos reservados © 2026</p>
+      <div class="social-area">
+        <h2>Síguenos en redes sociales</h2>
+        <nav class="social-links" aria-label="Redes sociales">
+
+          <!-- Reemplaza # por el enlace correspondiente de cada red social. -->
+          <a class="social-link" href="https://www.facebook.com/share/1G1fGVfJpP/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.7v1.9h-3v3.2h3V21h3.9Z"/>
+            </svg>
+          </a>
+          <a class="social-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/>
+              <circle cx="12" cy="12" r="4.1"/>
+              <circle cx="17.8" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a class="social-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.6 8.2a7.1 7.1 0 0 1-4.4-1.5v7.1a6.1 6.1 0 1 1-5.3-6.1v3.7a2.5 2.5 0 1 0 1.7 2.4V2.8h3.6c.2 2 1.9 3.6 4.4 3.8v1.6Z"/>
+            </svg>
+          </a>
+          <a class="social-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.9 2.8h3.1l-6.8 7.8 8 10.6h-6.3L12 13.8l-5.9 7.4H3l7.3-8.3L2.7 2.8h6.5l4.4 5.9 5.3-5.9Zm-1.1 16.5h1.7L8.1 4.6H6.3l11.5 14.7Z"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
     </div>
   </footer>
 
